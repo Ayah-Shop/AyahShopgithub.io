@@ -1,0 +1,1115 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ayah</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
+
+<style>
+/* ── TOKENS (palette taken from the Ayahs Collections logo) ───────── */
+:root {
+  --bg:       #e9dccd;   /* warm beige */
+  --bg2:      #f2e8dc;   /* lighter cream for product image areas */
+  --fg:       #5c3a26;   /* warm chocolate brown */
+  --fg2:      #75533d;   /* mocha */
+  --pink:     #a07f67;   /* ribbon tan (main accent) */
+  --pink-l:   #d6c3af;   /* light tan */
+  --pink-d:   #7d5238;   /* caramel brown */
+  --rule:     #d3c0ac;
+  --gold:     #8f6e55;
+  --black:    #5c3a26;
+  color-scheme: light;
+}
+
+/* ── BASE ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; }
+
+.inner {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-left:  max(24px, env(safe-area-inset-left,  0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+
+/* ── SAFE AREA TOP ───────────────────────────────────────────────── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 300;
+  background: var(--bg);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════════════════════ */
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 200;
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.1rem;
+  gap: 1.5rem;
+}
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: .1rem;
+}
+.nav-logo-ar {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 1.1rem;
+  color: var(--pink-d);
+  line-height: 1.2;
+}
+.nav-logo-en {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--fg);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--fg2);
+  position: relative;
+  padding-bottom: 2px;
+  transition: color .25s;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: var(--pink);
+  transition: width .3s ease;
+}
+.nav-links a:hover { color: var(--fg); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-burger {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--fg);
+  padding: .2rem;
+}
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+  padding: .5rem max(24px, env(safe-area-inset-left, 0px));
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  padding: .75rem 0;
+  font-size: .88rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--fg2);
+  border-bottom: 1px solid var(--rule);
+  transition: color .2s;
+}
+.mobile-menu a:last-child { border-bottom: none; }
+.mobile-menu a:hover { color: var(--pink); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 0 4rem;
+  background: var(--bg);
+}
+/* Large watermark geometric in background */
+.hero-geo {
+  position: absolute;
+  right: -6%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(560px, 55vw);
+  opacity: .16;
+  pointer-events: none;
+  animation: geo-spin 60s linear infinite;
+}
+@keyframes geo-spin { to { transform: translateY(-50%) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-geo { animation: none; }
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+.hero-sup {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .68rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--pink-d);
+  margin-bottom: 1.4rem;
+}
+.hero-sup::before {
+  content: "";
+  display: block;
+  width: 1.8rem;
+  height: 1px;
+  background: var(--pink);
+}
+.hero-h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  margin-bottom: 1.5rem;
+}
+.hero-h1 em {
+  font-style: italic;
+  color: var(--pink);
+}
+.hero-ar {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--gold);
+  line-height: 2;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+.hero-desc {
+  font-size: 1rem;
+  color: var(--fg2);
+  max-width: 44ch;
+  margin-bottom: 2.5rem;
+  line-height: 1.75;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.btn-primary {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: .85rem 2rem;
+  background: var(--fg);
+  color: var(--bg);
+  transition: background .25s, color .25s, transform .15s;
+}
+.btn-primary:hover { background: var(--pink-d); color: var(--bg); transform: translateY(-1px); }
+.btn-ghost {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 400;
+  padding: .85rem 2rem;
+  border: 1px solid var(--rule);
+  color: var(--fg2);
+  transition: border-color .25s, color .25s;
+}
+.btn-ghost:hover { border-color: var(--pink); color: var(--pink-d); }
+
+/* hero stat row */
+.hero-stats {
+  margin-top: 3rem;
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--rule);
+  padding-top: 2rem;
+}
+.hero-stat-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--pink-d);
+  line-height: 1;
+  margin-bottom: .2rem;
+}
+.hero-stat-label {
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--fg2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   DIVIDER ORNAMENT
+═══════════════════════════════════════════════════════════════════ */
+.ornament-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  overflow: hidden;
+}
+.ornament-rule { flex: 1; height: 1px; background: var(--rule); }
+.ornament-svg { flex-shrink: 0; color: var(--gold); opacity: .6; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   FILTER BAR
+═══════════════════════════════════════════════════════════════════ */
+.filter-wrap {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 72px);
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
+  border-bottom: 1px solid var(--rule);
+}
+.filter-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.filter-scroll::-webkit-scrollbar { display: none; }
+.filter-inner {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  min-width: 100%;
+}
+.f-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 400;
+  padding: .9rem 1.6rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--fg2);
+  transition: color .2s, border-color .2s;
+  white-space: nowrap;
+}
+.f-btn:hover { color: var(--fg); }
+.f-btn.active {
+  color: var(--pink-d);
+  border-bottom-color: var(--pink);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PRODUCT GRID
+═══════════════════════════════════════════════════════════════════ */
+.grid-section { padding: 3rem 0 5rem; }
+.grid-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+.grid-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.grid-count {
+  font-size: .78rem;
+  letter-spacing: .08em;
+  color: var(--fg2);
+}
+.p-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+/* ── PRODUCT CARD ────────────────────────────────────────────────── */
+.p-card {
+  display: flex;
+  flex-direction: column;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.p-img-wrap {
+  position: relative;
+  aspect-ratio: 3/4;
+  background: var(--bg2);
+  overflow: hidden;
+  margin-bottom: 1rem;
+  /* elegant border that reveals on hover */
+  transition: box-shadow .4s ease;
+}
+.p-img-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  transition: border-color .4s;
+  z-index: 2;
+  pointer-events: none;
+}
+.p-card:hover .p-img-wrap::before,
+.p-card:focus-visible .p-img-wrap::before {
+  border-color: var(--pink-l);
+}
+.p-card:hover .p-img-wrap {
+  box-shadow: 0 12px 40px -8px rgba(74, 45, 30, .20);
+}
+
+/* custom icon */
+.p-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .6s cubic-bezier(.16,1,.3,1);
+}
+.p-icon svg { width: 52%; height: 52%; }
+.p-card:hover .p-icon { transform: scale(1.06) translateY(-3px); }
+
+/* shimmer wash on hover */
+.p-img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,.18) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: none;
+  z-index: 1;
+  pointer-events: none;
+}
+.p-card:hover .p-img-wrap::after {
+  transform: translateX(100%);
+  transition: transform .7s ease;
+}
+
+/* click burst */
+@keyframes burst {
+  0%   { transform: scale(1);   opacity: .3; }
+  60%  { transform: scale(1.06); opacity: .12; }
+  100% { transform: scale(1);   opacity: 0; }
+}
+.p-img-wrap.clicked { animation: burst .45s ease forwards; }
+
+/* badge */
+.p-badge {
+  position: absolute;
+  top: .75rem; left: .75rem;
+  font-size: .58rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: .22rem .6rem;
+  z-index: 3;
+}
+.badge-new  { background: var(--fg); color: var(--bg); }
+.badge-best { border: 1px solid var(--pink); color: var(--pink-d); background: var(--bg); }
+
+/* overlay text that slides up */
+.p-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(48,28,18,.55) 0%, transparent 100%);
+  padding: 1.5rem .9rem .9rem;
+  transform: translateY(100%);
+  transition: transform .38s cubic-bezier(.16,1,.3,1);
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.p-overlay-label {
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.9);
+  font-weight: 500;
+}
+.p-card:hover .p-overlay,
+.p-card:focus-visible .p-overlay { transform: translateY(0); }
+
+/* product info */
+.p-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  margin-bottom: .18rem;
+  min-width: 0;
+}
+.p-sub {
+  font-size: .78rem;
+  color: var(--fg2);
+  margin-bottom: .5rem;
+  min-width: 0;
+}
+.p-price {
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--pink-d);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+.p-swatches {
+  display: flex;
+  gap: .3rem;
+  margin-top: .55rem;
+}
+.swatch {
+  width: .85rem;
+  height: .85rem;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  transition: border-color .15s, transform .15s;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.swatch:hover { transform: scale(1.2); }
+.swatch.active { border-color: var(--fg2); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   ABOUT BAND
+═══════════════════════════════════════════════════════════════════ */
+.about-band {
+  background: var(--bg2);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 4rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.about-geo-bg {
+  position: absolute;
+  left: -4%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(400px, 40vw);
+  opacity: .035;
+  pointer-events: none;
+}
+.about-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.about-h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.about-h2 em { font-style: italic; color: var(--pink); }
+.about-ar {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 1.3rem;
+  color: var(--gold);
+  line-height: 2.2;
+  margin-bottom: 1.2rem;
+  display: block;
+}
+.about-p {
+  color: var(--fg2);
+  font-size: .95rem;
+  line-height: 1.8;
+  margin-bottom: .9rem;
+}
+.about-rule { width: 2rem; height: 1px; background: var(--pink); margin: 1.5rem 0; }
+.pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.pillar { display: flex; gap: 1rem; align-items: flex-start; }
+.pillar-icon {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  color: var(--gold);
+  margin-top: .05rem;
+}
+.pillar-text h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: .2rem;
+}
+.pillar-text p { font-size: .84rem; color: var(--fg2); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════════════════ */
+.footer {
+  background: var(--fg);
+  color: rgba(245,240,240,.5);
+  padding: 3rem 0 calc(2rem + env(safe-area-inset-bottom, 0px));
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+}
+.footer-brand {}
+.footer-brand-ar {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 1rem;
+  color: var(--pink);
+  line-height: 1.8;
+}
+.footer-brand-en {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: rgba(245,240,240,.9);
+}
+.footer-tagline {
+  font-size: .78rem;
+  margin-top: .4rem;
+  max-width: 24ch;
+  line-height: 1.6;
+}
+.footer-col h5 {
+  font-size: .62rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 1rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+.footer-col a {
+  font-size: .84rem;
+  color: rgba(245,240,240,.4);
+  transition: color .2s;
+}
+.footer-col a:hover { color: rgba(245,240,240,.85); }
+.footer-bottom {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(245,240,240,.08);
+  display: flex;
+  justify-content: space-between;
+  font-size: .72rem;
+  color: rgba(245,240,240,.25);
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CARD ENTER ANIMATION
+═══════════════════════════════════════════════════════════════════ */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.p-card {
+  animation: card-in .5s ease both;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════════════ */
+@media (max-width: 1050px) { .p-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 800px) {
+  .nav-links { display: none; }
+  .nav-burger { display: flex; }
+  .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about-geo-bg { display: none; }
+  .footer-inner { flex-direction: column; gap: 2rem; }
+}
+@media (max-width: 600px) {
+  .p-grid { grid-template-columns: repeat(2, 1fr); gap: .9rem; }
+  .hero { padding: 3.5rem 0 3rem; }
+  .hero-geo { display: none; }
+  .hero-stats { gap: 2rem; }
+}
+@media (max-width: 380px) {
+  .p-grid { gap: .6rem; }
+  .p-name { font-size: .95rem; }
+}
+
+/* ── FOCUS ───────────────────────────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
+
+/* ─── PRODUCT MODAL ─── */
+.pm { position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem; visibility: hidden; opacity: 0; transition: opacity .35s ease, visibility 0s .35s; }
+.pm.open { visibility: visible; opacity: 1; transition: opacity .35s ease; }
+.pm-back { position: absolute; inset: 0; background: rgba(48,28,18,.62); }
+.pm-panel { position: relative; width: min(880px, 100%); max-height: 100%; overflow: auto; display: grid;
+  grid-template-columns: 1.05fr 1fr; background: var(--bg); border: 1px solid var(--rule);
+  transform: translateY(24px) scale(.97); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.pm.open .pm-panel { transform: none; }
+.pm-img { position: relative; aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center;
+  background: var(--bg2); transition: background .45s ease; }
+.pm-img svg { width: 56%; height: 56%; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.pm-img.swap svg { transform: scale(.94); }
+.pm-info { padding: 3rem 2.5rem; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
+.pm-cat { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--pink-d); }
+.pm-name { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 500; line-height: 1.2; }
+.pm-price { font-size: 1.1rem; color: var(--pink-d); }
+.pm-label { margin-top: 1rem; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--fg2); }
+.pm-colors { display: flex; flex-wrap: wrap; gap: .7rem; }
+.pm-dot { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule); cursor: pointer; padding: 0;
+  outline: 2px solid transparent; outline-offset: 3px; transition: outline-color .2s, transform .2s; }
+.pm-dot:hover { transform: scale(1.12); }
+.pm-dot.active { outline-color: var(--pink-d); }
+.pm-close { position: absolute; top: .8rem; right: .8rem; z-index: 3; width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--rule); background: var(--bg); color: var(--fg); font-size: 1.3rem; line-height: 1; cursor: pointer;
+  transition: transform .25s, border-color .25s; }
+.pm-close:hover { transform: rotate(90deg); border-color: var(--pink); }
+@media (max-width: 680px) { .pm-panel { grid-template-columns: 1fr; } .pm-img { aspect-ratio: 1/1; } .pm-info { padding: 1.8rem 1.5rem 2rem; } }
+
+/* ─── SCROLL REVEAL ─── */
+.reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s ease, transform .9s cubic-bezier(.16,1,.3,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .pm, .pm-panel { transition: none; } }
+
+/* ─── TRAVEL BLUR (while the page glides) ─── */
+.p-grid { transition: filter .4s ease, opacity .4s ease; }
+body.auto-scrolling .p-grid { filter: blur(8px); opacity: .5; will-change: filter, opacity; pointer-events: none; }
+body.auto-scrolling .hero-geo { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .p-grid { transition: none; } body.auto-scrolling .p-grid { filter: none; opacity: 1; } }
+</style>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     NAV
+═══════════════════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="inner nav-inner">
+    <a class="nav-logo" href="#">
+      <span class="nav-logo-ar">آية</span>
+      <span class="nav-logo-en">Ayah</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#shop">Abayas</a></li>
+      <li><a href="#shop">Hijabs</a></li>
+      <li><a href="#shop">Niqabs</a></li>
+      <li><a href="#shop">Jilbabs</a></li>
+      <li><a href="#shop">Prayer Wear</a></li>
+    </ul>
+    <button class="nav-burger" aria-label="Open menu" id="burger">
+      <svg width="22" height="15" viewBox="0 0 22 15" fill="none">
+        <rect y="0"   width="22" height="1.5" rx=".75" fill="currentColor"/>
+        <rect y="6.5" width="16" height="1.5" rx=".75" fill="currentColor"/>
+        <rect y="13"  width="22" height="1.5" rx=".75" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#shop">Abayas</a>
+    <a href="#shop">Hijabs</a>
+    <a href="#shop">Niqabs</a>
+    <a href="#shop">Jilbabs</a>
+    <a href="#shop">Prayer Wear</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <!-- rotating geometric watermark -->
+  <svg class="hero-geo" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="250" cy="250" r="240" stroke="#5c3a26" stroke-width=".8"/>
+    <circle cx="250" cy="250" r="190" stroke="#5c3a26" stroke-width=".6"/>
+    <circle cx="250" cy="250" r="130" stroke="#5c3a26" stroke-width=".6"/>
+    <!-- 12-pointed star -->
+    <polygon points="250,30 265,120 340,80 295,160 390,165 315,215 390,268 295,272 340,350 265,310 250,400 235,310 160,350 205,272 110,268 185,215 110,165 205,160 160,80 235,120" stroke="#5c3a26" stroke-width=".9" fill="rgba(92,58,38,.04)"/>
+    <!-- inner 8-pointed -->
+    <polygon points="250,110 270,180 340,165 295,218 345,265 282,268 285,340 250,295 215,340 218,268 155,265 205,218 160,165 230,180" stroke="#5c3a26" stroke-width=".7" fill="rgba(92,58,38,.03)"/>
+    <circle cx="250" cy="250" r="55" stroke="#5c3a26" stroke-width=".7"/>
+    <circle cx="250" cy="250" r="20" stroke="#5c3a26" stroke-width=".7"/>
+    <!-- radial spokes -->
+    <g stroke="#5c3a26" stroke-width=".5" opacity=".5">
+      <line x1="250" y1="10"  x2="250" y2="490"/>
+      <line x1="10"  y1="250" x2="490" y2="250"/>
+      <line x1="72"  y1="72"  x2="428" y2="428"/>
+      <line x1="428" y1="72"  x2="72"  y2="428"/>
+      <line x1="40"  y1="160" x2="460" y2="340"/>
+      <line x1="460" y1="160" x2="40"  y2="340"/>
+      <line x1="160" y1="40"  x2="340" y2="460"/>
+      <line x1="340" y1="40"  x2="160" y2="460"/>
+    </g>
+  </svg>
+
+  <div class="inner">
+    <div class="hero-inner">
+      <p class="hero-sup">Modest Fashion, Elevated</p>
+      <h1 class="hero-h1">
+        Dressed in <em>grace</em>,<br>wrapped in faith.
+      </h1>
+      <span class="hero-ar">مُتَجَمِّلَةٌ بِالحِشْمَة</span>
+      <p class="hero-desc">
+        Premium abayas, hijabs, niqabs, jilbabs and prayer wear — crafted with intention for the modern Muslim woman.
+      </p>
+      <div class="hero-actions">
+        <a href="#shop" class="btn-primary">Shop the Collection</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ornament -->
+<div class="inner">
+  <div class="ornament-row">
+    <div class="ornament-rule"></div>
+    <svg class="ornament-svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <polygon points="16,2 18.5,10.5 26,8 21,15 29,16 21,17 26,24 18.5,21.5 16,30 13.5,21.5 6,24 11,17 3,16 11,15 6,8 13.5,10.5" stroke="currentColor" stroke-width="1" fill="rgba(156,123,97,.12)"/>
+      <circle cx="16" cy="16" r="4" stroke="currentColor" stroke-width=".8"/>
+    </svg>
+    <div class="ornament-rule"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     FILTER + GRID
+═══════════════════════════════════════════════════════════════════ -->
+<div class="filter-wrap" id="shop">
+  <div class="filter-scroll">
+    <div class="inner filter-inner">
+      <button class="f-btn active" data-cat="all">All</button>
+      <button class="f-btn" data-cat="abayas">Abayas</button>
+      <button class="f-btn" data-cat="hijabs">Hijabs</button>
+      <button class="f-btn" data-cat="niqabs">Niqabs</button>
+      <button class="f-btn" data-cat="jilbabs">Jilbabs</button>
+      <button class="f-btn" data-cat="prayer">Prayer Wear</button>
+    </div>
+  </div>
+</div>
+
+<section class="grid-section">
+  <div class="inner">
+    <div class="grid-header">
+      <h2 class="grid-title" id="grid-title">All Pieces</h2>
+    </div>
+    <div class="p-grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ornament -->
+<div class="inner">
+  <div class="ornament-row">
+    <div class="ornament-rule"></div>
+    <svg class="ornament-svg" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width=".8"/>
+      <polygon points="16,4 18,12 24,8 20,14 28,16 20,18 24,24 18,20 16,28 14,20 8,24 12,18 4,16 12,14 8,8 14,12" stroke="currentColor" stroke-width=".9" fill="rgba(156,123,97,.1)"/>
+      <circle cx="16" cy="16" r="3" fill="currentColor" opacity=".3"/>
+    </svg>
+    <div class="ornament-rule"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════════════════════════════════ -->
+<section class="about-band" id="about">
+  <svg class="about-geo-bg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="200" cy="200" r="195" stroke="#b0927c" stroke-width="1"/>
+    <polygon points="200,20 220,100 295,70 255,145 345,160 270,205 345,248 255,263 295,338 220,308 200,388 180,308 105,338 145,263 55,248 130,205 55,160 145,145 105,70 180,100" stroke="#b0927c" stroke-width="1" fill="none"/>
+    <circle cx="200" cy="200" r="80" stroke="#b0927c" stroke-width=".8"/>
+  </svg>
+  <div class="inner">
+    <div class="about-inner">
+      <div>
+        <span class="about-ar">آية — علامة، آية، ذكرى</span>
+        <h2 class="about-h2">Modest fashion<br>as an <em>act of love.</em></h2>
+        <div class="about-rule"></div>
+        <p class="about-p">Ayah was born from a simple belief: that a Muslim woman should never have to choose between faith and style.</p>
+        <p class="about-p">Our name, آية (Ayah), means a sign, a verse — a reminder. Every garment is a reminder to dress with purpose.</p>
+        <a href="#shop" class="btn-primary" style="margin-top:1.5rem;display:inline-block">Shop Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pm" id="pm" aria-hidden="true">
+  <div class="pm-back" id="pm-back"></div>
+  <div class="pm-panel" role="dialog" aria-modal="true" aria-label="Product details">
+    <button class="pm-close" id="pm-close" aria-label="Close">&times;</button>
+    <div class="pm-img" id="pm-img"></div>
+    <div class="pm-info">
+      <div class="pm-cat" id="pm-cat"></div>
+      <h3 class="pm-name" id="pm-name"></h3>
+      <div class="pm-price" id="pm-price"></div>
+      <div class="pm-label">Colour</div>
+      <div class="pm-colors" id="pm-colors"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─── SVG ICONS ──────────────────────────────────────────────────── */
+const ICONS = {
+  abaya: (c) => `<svg width="90" height="130" viewBox="0 0 90 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M45 6 C31 6 19 17 17 31 L8 124 L82 124 L73 31 C71 17 59 6 45 6Z" stroke="${c}" stroke-width="1.6" fill="rgba(176,146,124,.06)"/>
+    <path d="M45 6 C45 6 37 17 45 30 C53 17 45 6 45 6Z" fill="${c}" opacity=".3"/>
+    <path d="M8 65 Q45 58 82 65" stroke="${c}" stroke-width="1" opacity=".25"/>
+    <path d="M12 42 Q45 36 78 42" stroke="${c}" stroke-width=".8" opacity=".2"/>
+  </svg>`,
+  hijab: (c) => `<svg width="110" height="80" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 24 Q55 4 100 24 Q104 66 55 74 Q6 66 10 24Z" stroke="${c}" stroke-width="1.6" fill="rgba(176,146,124,.06)"/>
+    <path d="M32 24 Q55 12 78 24" stroke="${c}" stroke-width="1.1" opacity=".35"/>
+    <path d="M18 46 Q55 58 92 46" stroke="${c}" stroke-width=".9" opacity=".22"/>
+    <circle cx="55" cy="17" r="7" stroke="${c}" stroke-width="1.2" fill="none" opacity=".4"/>
+  </svg>`,
+  niqab: (c) => `<svg width="90" height="96" viewBox="0 0 90 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M45 8 C26 8 10 24 10 44 L10 88 L80 88 L80 44 C80 24 64 8 45 8Z" stroke="${c}" stroke-width="1.6" fill="rgba(176,146,124,.06)"/>
+    <line x1="10" y1="56" x2="80" y2="56" stroke="${c}" stroke-width="1.2" opacity=".3"/>
+    <path d="M20 44 Q45 38 70 44" stroke="${c}" stroke-width="1.1" opacity=".35"/>
+    <ellipse cx="33" cy="49" rx="7" ry="5" stroke="${c}" stroke-width="1" opacity=".4" fill="none"/>
+    <ellipse cx="57" cy="49" rx="7" ry="5" stroke="${c}" stroke-width="1" opacity=".4" fill="none"/>
+  </svg>`,
+  jilbab: (c) => `<svg width="90" height="140" viewBox="0 0 90 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M45 6 C29 6 15 20 13 36 L5 134 L85 134 L77 36 C75 20 61 6 45 6Z" stroke="${c}" stroke-width="1.6" fill="rgba(176,146,124,.06)"/>
+    <path d="M45 6 C45 6 37 18 45 32 C53 18 45 6 45 6Z" fill="${c}" opacity=".3"/>
+    <line x1="13" y1="68" x2="77" y2="68" stroke="${c}" stroke-width="1" opacity=".25"/>
+    <path d="M18 36 Q45 29 72 36" stroke="${c}" stroke-width=".9" opacity=".28"/>
+    <path d="M10 95 Q45 88 80 95" stroke="${c}" stroke-width=".8" opacity=".2"/>
+  </svg>`,
+  prayer: (c) => `<svg width="100" height="120" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="50" cy="20" rx="20" ry="16" stroke="${c}" stroke-width="1.6" fill="rgba(176,146,124,.06)"/>
+    <path d="M10 115 L30 44 L50 36 L70 44 L90 115Z" stroke="${c}" stroke-width="1.6" fill="rgba(176,146,124,.06)"/>
+    <line x1="10" y1="115" x2="90" y2="115" stroke="${c}" stroke-width="1.2" opacity=".35"/>
+    <path d="M30 44 Q50 54 70 44" stroke="${c}" stroke-width="1" opacity=".3"/>
+    <path d="M18 80 Q50 72 82 80" stroke="${c}" stroke-width=".8" opacity=".2"/>
+  </svg>`,
+};
+
+/* ─── PRODUCTS ───────────────────────────────────────────────────── */
+const PRODUCTS = [
+  { id:1,  cat:"abayas",  badge:"new",  name:"Midnight Crepe Abaya",       sub:"Open front · Black",       price:"$0",  icon:"abaya",  colors:["#111010","#2a3a2a","#1a1a3a"] },
+  { id:2,  cat:"hijabs",  badge:"best", name:"Chiffon Shayla Hijab",        sub:"180 × 75 cm · 12 colours", price:"$0",  icon:"hijab",  colors:["#b0927c","#111010","#c9879a","#f5dde4","#2a3a2a","#1a2a40"] },
+  { id:3,  cat:"abayas",  badge:"",     name:"Open Front Farasha Abaya",    sub:"Stone beige · S–2XL",      price:"$0",  icon:"abaya",  colors:["#d4c4a8","#111010","#b4a090"] },
+  { id:4,  cat:"niqabs",  badge:"new",  name:"Double-Layer Niqab",          sub:"Black chiffon · One size", price:"$0",  icon:"niqab",  colors:["#111010","#2a2a2a"] },
+  { id:5,  cat:"hijabs",  badge:"",     name:"Georgette Square Hijab",      sub:"90 × 90 cm · 8 colours",   price:"$0",  icon:"hijab",  colors:["#b0927c","#f0ece3","#c9879a","#111010","#2a3a2a","#c9a870","#1a2a40","#c8beb8"] },
+  { id:6,  cat:"jilbabs", badge:"",     name:"Two-Piece Jilbab Set",        sub:"Navy · S–XL",              price:"$0",  icon:"jilbab", colors:["#1a2a40","#111010","#2a3a2a"] },
+  { id:7,  cat:"prayer",  badge:"new",  name:"Prayer Gown & Hijab Set",     sub:"White · One size",         price:"$0",  icon:"prayer", colors:["#f8f4f0","#d4c4a8","#b0927c"] },
+  { id:8,  cat:"abayas",  badge:"",     name:"Butterfly Sleeve Abaya",      sub:"Dusty rose · S–2XL",       price:"$0",  icon:"abaya",  colors:["#c9879a","#111010","#2a2a2a"] },
+  { id:9,  cat:"hijabs",  badge:"",     name:"Jersey Wrap Hijab",           sub:"Stretchy · 6 colours",     price:"$0",  icon:"hijab",  colors:["#111010","#b0927c","#2a3a2a","#c8beb8","#1a2a40","#c9879a"] },
+  { id:10, cat:"niqabs",  badge:"",     name:"Half-Niqab with Band",        sub:"Elasticated · One size",   price:"$0",   icon:"niqab",  colors:["#111010","#2a2a2a"] },
+  { id:11, cat:"jilbabs", badge:"best", name:"Overhead Jilbab",             sub:"Wide · Black · S–2XL",     price:"$0",  icon:"jilbab", colors:["#111010","#1a2a40","#2a3a2a"] },
+  { id:12, cat:"abayas",  badge:"",     name:"Embroidered Nida Abaya",      sub:"Cuff detail · Black/Gold",  price:"$0",  icon:"abaya",  colors:["#111010","#1a1a3a"] },
+  { id:13, cat:"prayer",  badge:"",     name:"Travel Prayer Mat & Pouch",   sub:"Foldable · Cream",         price:"$0",  icon:"prayer", colors:["#f0ece3","#b0927c","#c9a870"] },
+  { id:14, cat:"hijabs",  badge:"",     name:"Pleated Instant Hijab",       sub:"No-pin · 10 colours",      price:"$0",  icon:"hijab",  colors:["#111010","#b0927c","#2a3a2a","#c9879a","#1a2a40","#f0ece3","#c8beb8","#b4a090","#c9a870","#2a2a2a"] },
+  { id:15, cat:"jilbabs", badge:"new",  name:"Classic Prayer Jilbab",       sub:"Lightweight · S–3XL",      price:"$0",  icon:"jilbab", colors:["#111010","#2a3a2a","#1a2a40"] },
+  { id:16, cat:"abayas",  badge:"",     name:"Kimono Open Abaya",           sub:"Chiffon · Blush",          price:"$0",  icon:"abaya",  colors:["#b0927c","#f5dde4","#c9879a"] },
+];
+
+const CAT_LABELS = {
+  all:"All Pieces", abayas:"Abayas", hijabs:"Hijabs",
+  niqabs:"Niqabs",  jilbabs:"Jilbabs", prayer:"Prayer Wear"
+};
+
+let activeFilter = 'all';
+
+/* ─── RENDER ─────────────────────────────────────────────────────── */
+function iconColor() {
+  return getComputedStyle(document.documentElement).getPropertyValue('--pink').trim() || '#b0927c';
+}
+
+function renderGrid(cat) {
+  const grid = document.getElementById('grid');
+  const items = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
+  document.getElementById('grid-title').textContent = CAT_LABELS[cat] || 'All Pieces';
+  const c = iconColor();
+
+  grid.innerHTML = items.map((p, i) => `
+    <div class="p-card" tabindex="0" role="article" aria-label="${p.name}"
+         style="animation-delay:${i * 0.055}s">
+      <div class="p-img-wrap" id="img-${p.id}">
+        <div class="p-icon">${(ICONS[p.icon] || ICONS.abaya)(c)}</div>
+        <div class="p-overlay"><span class="p-overlay-label">View product</span></div>
+      </div>
+      <div class="p-name">${p.name}</div>
+      <div class="p-price">${p.price}</div>
+      <div class="p-swatches">
+        ${(p.colors || []).slice(0, 7).map((col, j) =>
+          `<span class="swatch${j === 0 ? ' active' : ''}" style="background:${col}" title="Colour option"></span>`
+        ).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  /* events */
+  grid.querySelectorAll('.p-card').forEach(card => {
+    /* click burst */
+    card.addEventListener('click', () => {
+      const act = [...card.querySelectorAll('.swatch')].findIndex(x => x.classList.contains('active'));
+      openProduct(items[[...grid.children].indexOf(card)], Math.max(0, act));
+      const wrap = card.querySelector('.p-img-wrap');
+      wrap.classList.remove('clicked');
+      void wrap.offsetWidth; // reflow
+      wrap.classList.add('clicked');
+      wrap.addEventListener('animationend', () => wrap.classList.remove('clicked'), { once: true });
+    });
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') card.click();
+    });
+    /* swatches */
+    card.querySelectorAll('.swatch').forEach(sw => {
+      sw.addEventListener('click', e => {
+        e.stopPropagation();
+        card.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+      });
+    });
+  });
+}
+
+/* ─── FILTER ─────────────────────────────────────────────────────── */
+document.querySelectorAll('.f-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.cat;
+    renderGrid(activeFilter);
+  });
+});
+
+/* ─── BURGER ─────────────────────────────────────────────────────── */
+document.getElementById('burger').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+
+/* close mobile menu when a link is clicked */
+document.querySelectorAll('.mobile-menu a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open'));
+});
+
+/* ─── INIT ───────────────────────────────────────────────────────── */
+renderGrid('all');
+
+/* ─── PRODUCT MODAL ──────────────────────────────────────────────── */
+const pm = document.getElementById('pm');
+const pmImg = document.getElementById('pm-img');
+function readable(hex) {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  return (0.299*r + 0.587*g + 0.114*b) > 150 ? '#3a2a2e' : '#f5f0f0';
+}
+function paintProduct(p, idx) {
+  const col = (p.colors && p.colors[idx]) || '#b0927c';
+  pmImg.style.background = col;
+  pmImg.innerHTML = (ICONS[p.icon] || ICONS.abaya)(readable(col));
+  pmImg.classList.add('swap');
+  requestAnimationFrame(() => requestAnimationFrame(() => pmImg.classList.remove('swap')));
+  document.querySelectorAll('.pm-dot').forEach((d, j) => d.classList.toggle('active', j === idx));
+}
+function openProduct(p, idx = 0) {
+  if (!p) return;
+  document.getElementById('pm-cat').textContent = CAT_LABELS[p.cat] || '';
+  document.getElementById('pm-name').textContent = p.name;
+  document.getElementById('pm-price').textContent = p.price;
+  const box = document.getElementById('pm-colors');
+  box.innerHTML = (p.colors || []).map((c, j) =>
+    `<button class="pm-dot" style="background:${c}" aria-label="Colour ${j + 1}"></button>`).join('');
+  box.querySelectorAll('.pm-dot').forEach((d, j) => d.addEventListener('click', () => paintProduct(p, j)));
+  paintProduct(p, idx);
+  pm.classList.add('open');
+  pm.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closeProduct() {
+  pm.classList.remove('open');
+  pm.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+document.getElementById('pm-close').addEventListener('click', closeProduct);
+document.getElementById('pm-back').addEventListener('click', closeProduct);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeProduct(); });
+
+/* ─── ANIMATED SCROLL ────────────────────────────────────────────── */
+let scrollRaf = 0, scrollLead = 0;
+function animateScrollTo(target) {
+  cancelAnimationFrame(scrollRaf);
+  clearTimeout(scrollLead);
+  const root = document.scrollingElement || document.documentElement;
+  const start = root.scrollTop;
+  const max = root.scrollHeight - window.innerHeight;
+  const end = Math.min(Math.max(0, target), max);
+  const dist = end - start;
+  if (Math.abs(dist) < 2) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { root.scrollTop = end; return; }
+  const dur = Math.min(1800, Math.max(900, Math.abs(dist) * 0.6));
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; /* easeInOutCubic */
+  document.body.classList.add('auto-scrolling');           /* blur the products */
+  scrollLead = setTimeout(() => {                           /* let the blur land first */
+    const t0 = performance.now();
+    let lifted = false;
+    (function step(now) {
+      const t = Math.min(1, (now - t0) / dur);
+      root.scrollTop = start + dist * ease(t);
+      if (!lifted && t > 0.78) { lifted = true; document.body.classList.remove('auto-scrolling'); }
+      if (t < 1) scrollRaf = requestAnimationFrame(step);
+      else document.body.classList.remove('auto-scrolling');
+    })(t0);
+  }, 140);
+}
+function sectionTop(hash) {
+  const nav = document.querySelector('.nav');
+  const navH = nav ? nav.offsetHeight : 0;
+  if (hash === '#' || hash === '') return 0;
+  if (hash === '#shop') {
+    const h = document.querySelector('.hero').getBoundingClientRect();
+    return h.bottom + window.scrollY - navH;
+  }
+  const el = document.querySelector(hash);
+  return el ? el.getBoundingClientRect().top + window.scrollY - navH : null;
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const top = sectionTop(a.getAttribute('href'));
+    if (top === null) return;
+    e.preventDefault();
+    animateScrollTo(top);
+  });
+});
+
+/* ─── REVEAL ON SCROLL ───────────────────────────────────────────── */
+const revealEls = document.querySelectorAll('.about-inner, .grid-header');
+if ('IntersectionObserver' in window) {
+  revealEls.forEach(el => el.classList.add('reveal'));
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+}
+</script>
+
+</body></html>
